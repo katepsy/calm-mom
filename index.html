@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calm Mom Tracker</title>
+<meta name="description" content="A gentle 30-day anxiety and balance tracker for moms of little ones.">
+<meta name="theme-color" content="#fbf2f0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calm Mom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, unhurried, a friend's handwriting rather than a form.
+   IDEA: a pressed-flower journal: each life area is a petal that grows as she cares for it.
+   PICTURE: the balance wheel of eight coloured petals, Day 1 drawn as a dashed outline.
+   COLOUR and TYPE: blush paper, deep rose ink, eight soft petal hues; Cormorant italic titles, Karla text.
+   LAYOUT: one phone-width column, cards, fixed bottom tabs; centred on wide screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf2f0,#1b1315);--card:light-dark(#fffdfc,#271d20);--ink:light-dark(#3a282d,#f4e7e9);
+--mute:light-dark(#6e535a,#cdb6bc);--rose:light-dark(#a8576a,#e7a0b0);--blush:light-dark(#f5e1df,#3a2a2f);
+--line:light-dark(#ecd8d6,#3c2c31);--yes:light-dark(#5f8d6e,#86b896);--half:light-dark(#c98a52,#e3ad7c);--no:light-dark(#b98a90,#8e6d74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;padding:0 16px calc(104px + env(safe-area-inset-bottom))}
+header{padding:calc(22px + env(safe-area-inset-top)) 4px 8px;position:relative}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--rose)}
+h1,h2,.big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+h1{font-size:38px;margin:14px 0 4px;font-style:italic}
+h2{font-size:31px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px -18px #a8576a66}
+.note{background:var(--blush);border-radius:16px;padding:14px 16px;font-size:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;background:var(--rose);color:var(--card);padding:12px 20px;min-height:52px;font-weight:700;font-size:17px}
+.ghost{background:transparent;color:var(--rose);border:1.5px solid var(--rose)}
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.ring{width:150px;height:150px;display:block;color:var(--ink)}.ring circle{fill:none;stroke-width:11}.ring .tr{stroke:var(--blush)}.ring .pr{stroke:var(--rose);stroke-linecap:round;transition:stroke-dasharray .8s ease}
+.big{font-size:44px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stat{background:var(--blush);border-radius:14px;padding:10px}.stat b{display:block;font-size:24px;font-family:"Cormorant Garamond",Georgia,serif}.stat span{font-size:15px;color:var(--mute)}
+.wheel{width:100%;height:auto;display:block}
+.wheel .grid{fill:none;stroke:var(--line)}.wheel .pet{opacity:.9}.wheel .base{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4;opacity:.7}
+.wheel text{font-size:21px;fill:var(--ink);font-weight:700}.wheel .hub{fill:var(--card);stroke:var(--line)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin:4px 0 12px}
+.leg i{display:inline-block;width:22px;height:10px;border-radius:3px;background:var(--rose);margin-right:6px;vertical-align:middle;opacity:.8}.leg i.d{background:none;border:1.6px dashed var(--ink);opacity:.7}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:15px;white-space:nowrap;color:var(--mute);font-weight:500}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.up{color:var(--yes);font-weight:700}.dn{color:var(--no);font-weight:700}
+.fig{position:relative;height:210px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .grid{stroke:var(--line)}.fig .ax{font-size:14px;fill:var(--mute)}.fig polyline{fill:none;stroke:var(--rose);stroke-width:2.5;stroke-linejoin:round}.fig circle{fill:var(--card);stroke:var(--rose);stroke-width:2}
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.nav:disabled{opacity:.3}
+.anx{display:flex;align-items:baseline;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--rose);height:52px}
+input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
+.scale{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);margin-top:-6px}
+.sp{padding:14px 0;border-bottom:1px solid var(--line)}.sp:last-child{border:0}
+.sp b{font-size:20px}.sp p{margin:2px 0 12px;color:var(--mute);font-size:17px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:transparent;font-size:17px;font-weight:700;padding:6px 4px}
+.seg button.on[data-v="1"]{background:var(--yes);border-color:var(--yes);color:var(--card)}
+.seg button.on[data-v="0.5"]{background:var(--half);border-color:var(--half);color:var(--card)}
+.seg button.on[data-v="0"]{background:var(--no);border-color:var(--no);color:var(--card)}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;font-size:18px;resize:vertical}
+label.q{display:block;font-weight:500;margin:14px 0 6px}
+.tick{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 0;min-height:52px;font-size:17px}
+.box{flex:none;width:30px;height:30px;border-radius:8px;border:1.6px solid var(--rose);display:grid;place-items:center;color:var(--card)}
+.tick.on .box{background:var(--rose)}
+.lock{color:var(--mute)}
+.bub{width:170px;height:170px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--card),var(--blush) 70%);border:2px solid var(--rose);font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-style:italic;transform:scale(.7)}
+.bub.go{animation:br 10s ease-in-out 6}
+@keyframes br{0%{transform:scale(.7)}40%{transform:scale(1)}100%{transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.bub.go{animation:none;transform:none}.ring .pr{transition:none}}
+.trap{border-left:3px solid var(--rose);padding:4px 0 4px 12px;margin:12px 0}.trap b{display:block}
+.trap span{color:var(--mute);font-size:17px}
+ul.clean{padding-left:18px;margin:6px 0}ul.clean li{margin:4px 0}
+.tel{white-space:nowrap;font-weight:700}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:520px}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:14px;color:var(--mute);min-height:52px;padding:4px}
+.tabs button.on{color:var(--rose);font-weight:700}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;background:#2a1a1f88;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.open{display:flex}
+.sheet .card{width:100%;max-width:520px;margin:0;border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.field{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 12px;font-size:16px}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:8px}.rate b{text-align:right}
+.small{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.ring{width:168px;height:168px}.stats{grid-template-columns:minmax(0,1fr)}.stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 16px}.stat b{display:inline}.stat span{text-align:right}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-5-3-8-6.5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3.5-3 7-8 10z"/></svg>Calm Mom · Salted Caramel series</div>
+  <h1 id="greet">Good evening</h1>
+  <p class="sub" id="greetSub">One gentle check-in a day. Thirty days. Watch your wheel grow.</p>
+</header>
+<main id="view"></main>
+</div>
+<nav class="tabs"><div>
+  <button data-tab="home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>My wheel</button>
+  <button data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
+  <button data-tab="check"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>10-day check</button>
+  <button data-tab="tools"><svg viewBox="0 0 24 24"><path d="M12 21c-5-3-8-6.5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3.5-3 7-8 10z"/></svg>Calm toolkit</button>
+</div></nav>
+<div class="sheet" id="sheet"><div class="card" id="sheetBody"></div></div>
+<script>
+{
+const S=[
+ ['Body','My body','Did I sleep, eat or move enough today?','#e39d8f'],
+ ['Health','Health','Did I care for my health: water, vitamins, rest?','#d4808c'],
+ ['My child','Time with my child','Did I have 15 calm, phone-free minutes with my child?','#c07a96'],
+ ['Partner','My partner','Did we connect: a talk, a hug, a thank-you?','#a97a9e'],
+ ['Friends','Friends & moms','Did I reach out to a friend or another mom?','#8f86ad'],
+ ['Pleasure','Pleasure','Did I do one thing just because I enjoy it?','#e0a46e'],
+ ['Money','Money & work','Did I take one calm step with money or work?','#a6a46c'],
+ ['Me time','My time','Did I have time that was only mine?','#79a093']];
+const CHK=['I filled in my tracker at least 7 of the last 10 evenings','My anxiety was lower on more days than not','I was kinder to myself when things went wrong','I asked for help at least once','I protected some time just for me','I noticed a sphere I had been ignoring'];
+const REF=['What feels lighter than 10 days ago?','Which sphere grew most, and what helped?','Which sphere needs gentle attention next?','What do I want to stop expecting of myself?','One small promise for the next 10 days','One word for how I feel right now'];
+const KEY='calmMom.v1',$=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const nice=s=>parse(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const TODAY=iso(new Date());
+let st=null,demo=false,tab='home',cur=TODAY,ro=null,breathT=null;
+
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function makeDemo(){
+  let x=11;const rnd=()=>{x=(x*9301+49297)%233280;return x/233280};
+  const start=add(TODAY,-11),days={},notes=['A walk with the stroller','Tea while it was still hot','Called my sister','Read 10 pages','A long shower','Said no to one thing','Napped when the baby napped','Stretched for 5 minutes','Bought myself flowers','Wrote in my journal','Coffee with a friend','Asked my partner for help'];
+  for(let i=0;i<12;i++){const t=i/11;days[add(start,i)]={a:Math.max(1,Math.min(10,Math.round(7.5-3.5*t+(rnd()-.5)*2))),
+    s:S.map((_,k)=>{const p=[.55,.4,.6,.35,.3,.35,.25,.35][k]+t*.25,r=rnd();return r<p?1:r<p+.2?.5:0}),n:notes[i]}}
+  return{name:'Anna',start,base:[4,5,6,4,3,3,5,2],days,checks:{10:{c:[1,1,0,1,0,1],r:['Evenings feel less frantic.','Time with my child. Putting the phone in a drawer helped.','My time. I keep giving it away.','That the house is always tidy.','20 minutes alone on Sunday morning.','Lighter']}}}}
+
+const last=()=>add(st.start,29);
+const maxDay=()=>TODAY<st.start?st.start:(TODAY>last()?last():TODAY);
+const dayNo=d=>diff(st.start,d)+1;
+const isFilled=e=>e&&(e.a!=null||e.s.some(v=>v!=null));
+const filled=()=>Object.keys(st.days).filter(d=>isFilled(st.days[d])).sort();
+const dayPts=e=>!isFilled(e)?0:(e.a!=null?1:0)+Math.min(3,e.s.reduce((a,v)=>a+(v||0),0));
+const points=()=>Math.min(100,filled().reduce((a,d)=>a+dayPts(st.days[d]),0));
+const nowScores=()=>{const f=filled().slice(-10);return S.map((_,k)=>f.reduce((a,d)=>a+(st.days[d].s[k]||0),0))};
+const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+const phrase=p=>p>=100?'100 calm points. You did this.':p>=75?'Almost there. Keep it gentle.':p>=50?'Look how far you have come.':p>=25?'Small steps are adding up.':'You have started. That is the hardest part.';
+function entry(d){return st.days[d]||(st.days[d]={a:null,s:S.map(()=>null),n:''})}
+
+function banner(){return demo?`<div class="note"><span>You are looking at 12 sample days so you can see how it works.</span><button class="btn" data-act="setup">Start my own month</button></div>`:''}
+
+function wheel(n,b){
+  const R=100,rad=g=>g*Math.PI/180,P=(a,r)=>[(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)];
+  const wedge=(i,r)=>{const a0=rad(-112.5+i*45),a1=a0+Math.PI/4,[x0,y0]=P(a0,r),[x1,y1]=P(a1,r);return `M0 0L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z`};
+  let g='';
+  [2,4,6,8,10].forEach(k=>g+=`<circle r="${R*k/10}" class="grid"/>`);
+  S.forEach((s,i)=>{const[x,y]=P(rad(-112.5+i*45),R);g+=`<line x1="0" y1="0" x2="${x}" y2="${y}" class="grid"/>`});
+  S.forEach((s,i)=>g+=`<path d="${wedge(i,Math.max(4,R*Math.min(10,n[i])/10))}" fill="${s[3]}" class="pet"/>`);
+  S.forEach((s,i)=>{if(b[i]>0)g+=`<path d="${wedge(i,R*b[i]/10)}" class="base"/>`});
+  S.forEach((s,i)=>{const a=rad(-90+i*45),[x,y]=P(a,R+15),c=Math.cos(a);g+=`<text x="${x}" y="${y}" text-anchor="${Math.abs(c)<.3?'middle':c>0?'start':'end'}" dominant-baseline="middle">${s[0]}</text>`});
+  return `<svg class="wheel" viewBox="-208 -134 416 268" role="img" aria-label="Balance wheel: eight life areas">${g}<circle r="9" class="hub"/></svg>`}
+
+function home(){
+  const f=filled(),p=points(),n=nowScores(),dn=Math.max(1,Math.min(30,dayNo(TODAY)));
+  const an=f.map(d=>st.days[d].a).filter(v=>v!=null),h=Math.min(5,Math.floor(an.length/2));
+  const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'–';
+  const nc=[10,20,30].find(c=>c>=dn)||30,C=2*Math.PI*52;
+  const rows=S.map((s,i)=>{const d=n[i]-st.base[i];return `<tr><td><span class="dot" style="background:${s[3]}"></span>${s[1]}</td><td>${st.base[i]}</td><td>${fmt(n[i])}</td><td class="${d>0?'up':d<0?'dn':''}">${d>0?'▲ '+fmt(d):d<0?'▼ '+fmt(-d):'–'}</td></tr>`}).join('');
+  return `${banner()}
+  <section class="card"><div class="hero">
+    <svg class="ring" viewBox="0 0 132 132"><circle class="tr" cx="66" cy="66" r="52"/><circle class="pr" cx="66" cy="66" r="52" transform="rotate(-90 66 66)" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}"/>
+    <text x="66" y="64" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="38" font-weight="600" fill="currentColor">${p}</text><text x="66" y="86" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">of 100</text></svg>
+    <div><p class="small" style="margin:0">Calm points</p><h2 style="margin-top:4px">${phrase(p)}</h2><p class="sub" style="font-size:16px">Up to 4 points a day: 1 for rating your anxiety, up to 3 for caring for your spheres.</p></div></div>
+    <div class="stats"><div class="stat"><b>${f.length} / 30</b><span>days filled</span></div>
+    <div class="stat"><b>${avg(an.slice(0,h))} → ${avg(an.slice(-h))}</b><span>anxiety, first vs recent days</span></div>
+    <div class="stat"><b>Day ${nc}</b><span>next check, ${nice(add(st.start,nc-1)).replace(/^\w+, /,'')}</span></div></div></section>
+  <section class="card"><h2>My balance wheel</h2><p class="sub">Each petal grows with what you did in your last 10 entries.</p>
+    ${wheel(n,st.base)}
+    <div class="leg"><span><i></i>Now, last 10 days</span><span><i class="d"></i>Day 1, how I felt</span></div>
+    <table><thead><tr><th>Sphere</th><th>Day 1</th><th>Now</th><th>Change</th></tr></thead><tbody>${rows}</tbody></table></section>
+  <section class="card"><h2>Anxiety, day by day</h2><p class="sub">0 is calm, 10 is very anxious. A gentle downhill is the goal, not a straight line.</p><div class="fig"><svg id="tr"></svg></div></section>`}
+
+function trend(){
+  const s=$('#tr');if(!s)return;
+  const pts=filled().filter(d=>st.days[d].a!=null).map(d=>[dayNo(d),st.days[d].a]);
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+    const l=26,r=12,t=12,b=26,x=d=>l+(W-l-r)*(d-1)/29,y=v=>t+(H-t-b)*(1-v/10);
+    let g='';[0,5,10].forEach(v=>g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${l-8}" y="${y(v)}" text-anchor="end" dominant-baseline="middle" class="ax">${v}</text>`);
+    [1,10,20,30].forEach(d=>g+=`<text x="${x(d)}" y="${H-6}" text-anchor="middle" class="ax">${d===1?'Day 1':d}</text>`);
+    if(pts.length>1)g+=`<polyline points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;
+    pts.forEach(p=>g+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4"/>`);
+    if(pts.length<2)g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">Your line appears after two evenings</text>`;
+    s.innerHTML=g};
+  if(ro)ro.disconnect();ro=new ResizeObserver(draw);ro.observe(s)}
+
+function today(){
+  const e=entry(cur),dn=dayNo(cur);
+  const sp=S.map((s,k)=>`<div class="sp"><b>${s[1]}</b><p>${s[2]}</p><div class="seg">${[[1,'✓ Yes'],[.5,'½ A little'],[0,'✗ Not today']].map(([v,t])=>`<button data-act="s" data-k="${k}" data-v="${v}" class="${e.s[k]===v?'on':''}" aria-pressed="${e.s[k]===v}">${t}</button>`).join('')}</div></div>`).join('');
+  return `${banner()}
+  <section class="card"><div class="daybar"><button class="nav" data-act="prev" ${cur<=st.start?'disabled':''} aria-label="Previous day">‹</button>
+    <div style="text-align:center"><b>Day ${dn} of 30</b><div class="small">${nice(cur)}</div></div>
+    <button class="nav" data-act="next" ${cur>=maxDay()?'disabled':''} aria-label="Next day">›</button></div></section>
+  <section class="card"><div class="anx"><h2>How anxious was I today?</h2><span class="big" id="anxV">${e.a??'–'}</span></div>
+    <input type="range" id="anx" min="0" max="10" step="1" value="${e.a??5}" aria-label="Anxiety from 0 to 10"><div class="scale"><span>0 calm</span><span>10 very anxious</span></div></section>
+  <section class="card"><h2>My eight spheres</h2><p class="sub">Answer honestly. “Not today” is a real answer, not a failure.</p>${sp}</section>
+  <section class="card"><label class="q" for="note" style="margin-top:0">One thing I did for me today</label><textarea id="note" placeholder="Even something tiny counts">${esc(e.n)}</textarea>
+    <p class="small" id="dp" style="margin:10px 0 0">+${fmt(dayPts(e))} calm points for this day</p></section>`}
+
+function check(){
+  const dn=dayNo(TODAY);
+  return banner()+[10,20,30].map(c=>{const d=add(st.start,c-1),open=demo?c===10:dn>=c,k=st.checks[c]||{c:[],r:[]};
+    if(!open)return `<section class="card lock"><h2>Day ${c} check-in</h2><p class="sub">Opens on ${nice(d)}. Keep filling in your evenings until then.</p></section>`;
+    return `<section class="card"><h2>Day ${c} check-in</h2><p class="sub">${nice(d)}. Tick what is true, then take five quiet minutes.</p>
+    ${CHK.map((t,i)=>`<button class="tick ${k.c[i]?'on':''}" data-act="t" data-c="${c}" data-i="${i}" aria-pressed="${!!k.c[i]}"><span class="box">${k.c[i]?'✓':''}</span>${t}</button>`).join('')}
+    ${REF.map((t,i)=>`<label class="q" for="r${c}_${i}">${t}</label><textarea id="r${c}_${i}" data-c="${c}" data-i="${i}" class="ref">${esc(k.r[i])}</textarea>`).join('')}</section>`}).join('')}
+
+function tools(){return `
+  <section class="card"><h2>Two-minute SOS</h2><p class="sub">Tap the circle and breathe with it: in for 4, out for 6. One minute is enough.</p>
+    <button class="bub" id="bub" data-act="breathe" aria-live="polite">Tap to start</button>
+    <b>Then 5-4-3-2-1</b><ul class="clean"><li>5 things you can see</li><li>4 things you can touch</li><li>3 things you can hear</li><li>2 things you can smell</li><li>1 kind sentence to yourself</li></ul></section>
+  <section class="card"><h2>Thinking traps moms fall into</h2>
+    <div class="trap"><b>The perfect-mom filter</b><span>“Other moms manage everything.” Try: I see their best five minutes and my whole day.</span></div>
+    <div class="trap"><b>Catastrophizing</b><span>“If she cries, I am failing her.” Try: crying is how she talks. I am here, and that is enough.</span></div>
+    <div class="trap"><b>Should statements</b><span>“I should enjoy every moment.” Try: I can love my child and still find this hard.</span></div>
+    <div class="trap"><b>Mind reading</b><span>“Everyone thinks I am doing it wrong.” Try: I do not know what they think. What do I think?</span></div></section>
+  <section class="card"><h2>Guilt reality check</h2><ul class="clean"><li>Did I actually do something wrong, or am I just tired?</li><li>What would I say to a friend in my place?</li><li>Is there one small repair to make? If not, can I let it go for today?</li></ul></section>
+  <section class="card"><h2>When to ask for more help</h2><p class="sub" style="margin-bottom:8px">This tracker supports you. It does not replace care. Reach out to a doctor or therapist if anxiety stays high for two weeks, you cannot sleep even when the baby sleeps, or you have frightening thoughts.</p>
+    <ul class="clean"><li>US, National Maternal Mental Health Hotline: <span class="tel">1-833-852-6262</span> (1-833-TLC-MAMA), 24/7</li><li>US, Postpartum Support International: <span class="tel">1-800-944-4773</span></li><li>US crisis line: call or text <span class="tel">988</span></li><li>UK, Samaritans: <span class="tel">116 123</span></li><li>Emergency: <span class="tel">911</span> (US), <span class="tel">999</span> (UK), <span class="tel">112</span> (EU)</li></ul></section>
+  <section class="card"><h2>Put it on your home screen</h2><p class="sub">Then it opens like an app, even offline.</p><ul class="clean"><li><b>iPhone:</b> open this page in Safari, tap Share, then “Add to Home Screen”.</li><li><b>Android:</b> open it in Chrome, tap ⋮, then “Install app” or “Add to Home screen”.</li></ul></section>
+  <section class="card"><h2>Keep your notes safe</h2><p class="sub">Your entries live only on this device, in this browser. Save a backup now and then, for example every Sunday.</p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="dl">Download my backup</button><button class="btn ghost" data-act="copy">Copy backup</button><button class="btn ghost" data-act="setup">Start a new month</button></p>
+    <label class="q" for="restore">Restore from a backup</label><input type="file" id="rfile" accept=".json,application/json" class="field" style="margin-bottom:8px"><textarea id="restore" placeholder="…or paste your backup here"></textarea>
+    <p><button class="btn ghost" data-act="restore">Restore</button> <span class="small" id="msg" aria-live="polite"></span></p></section>`}
+
+function render(){
+  const h=new Date().getHours(),nm=st.name?', '+st.name:'';
+  $('#greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+nm;
+  $('#greetSub').textContent=tab==='today'?'You are doing enough. One minute, eight small questions.':'One gentle check-in a day. Thirty days. Watch your wheel grow.';
+  $('#view').innerHTML={home,today,check,tools}[tab]();
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='home')trend();
+  clearInterval(breathT)}
+
+function setup(){
+  const b=demo?[5,5,5,5,5,5,5,5]:st.base.slice(),start=demo?TODAY:TODAY;
+  $('#sheetBody').innerHTML=`<h2>Start my month</h2><p class="sub">Two minutes now, then one minute each evening.${demo?'':' Starting again clears your current month on this device.'}</p>
+  <label class="q" for="fName">My first name</label><input class="field" id="fName" value="${demo?'':esc(st.name)}" autocomplete="given-name">
+  <label class="q" for="fStart">Day 1 is</label><input class="field" type="date" id="fStart" value="${start}">
+  <p class="q">How satisfied am I with each sphere today? <span class="small">0 not at all, 10 fully</span></p>
+  ${S.map((s,i)=>`<div class="rate"><label for="b${i}">${s[1]}</label><b id="bv${i}">${b[i]}</b></div><input type="range" min="0" max="10" value="${b[i]}" id="b${i}" data-b="${i}" aria-label="${s[1]}">`).join('')}
+  <p style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-act="go">Begin</button><button class="btn ghost" data-act="close">Not now</button></p>`;
+  $('#sheet').classList.add('open')}
+
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-tab],[data-act]');if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;render();scrollTo(0,0);return}
+  const a=t.dataset.act;
+  if(a==='s'){const e=entry(cur),k=+t.dataset.k,v=+t.dataset.v;e.s[k]=e.s[k]===v?null:v;save();const y=scrollY;render();scrollTo(0,y)}
+  else if(a==='prev'){cur=add(cur,-1);render()}
+  else if(a==='next'){cur=add(cur,1);render()}
+  else if(a==='t'){const c=t.dataset.c,i=+t.dataset.i,k=st.checks[c]||(st.checks[c]={c:[],r:[]});k.c[i]=k.c[i]?0:1;save();const y=scrollY;render();scrollTo(0,y)}
+  else if(a==='setup')setup();
+  else if(a==='close')$('#sheet').classList.remove('open');
+  else if(a==='go'){st={name:$('#fName').value.trim(),start:$('#fStart').value||TODAY,base:S.map((_,i)=>+$('#b'+i).value),days:{},checks:{}};demo=false;cur=maxDay();save();$('#sheet').classList.remove('open');tab='today';render()}
+  else if(a==='dl'){const m=$('#msg');try{const u=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='calm-mom-backup-'+TODAY+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);m.textContent='Saved to your downloads.'}catch(e){m.textContent='Download is blocked here. Use Copy backup instead.'}}
+  else if(a==='copy'){const m=$('#msg');try{navigator.clipboard.writeText(JSON.stringify(st)).then(()=>m.textContent='Copied. Paste it into your notes.',()=>m.textContent='Copy was blocked on this device.')}catch(e){m.textContent='Copy was blocked on this device.'}}
+  else if(a==='restore'){const m=$('#msg');try{const o=JSON.parse($('#restore').value);if(!o.start||!o.days||!Array.isArray(o.base))throw 0;o.checks=o.checks||{};st=o;demo=false;cur=maxDay();save();tab='home';render()}catch(e){m.textContent='That does not look like a backup.'}}
+  else if(a==='breathe'){const b=$('#bub');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');let n=0;const ph=()=>{if(n>=12){clearInterval(breathT);b.textContent='Well done';b.classList.remove('go');return}b.textContent=n%2?'Breathe out':'Breathe in';n++};clearInterval(breathT);ph();let tick=0;breathT=setInterval(()=>{tick++;if((n%2===1&&tick===4)||(n%2===0&&tick===6)){tick=0;ph()}},1000)}
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.id==='anx'){const e=entry(cur);e.a=+t.value;$('#anxV').textContent=e.a;$('#dp').textContent='+'+fmt(dayPts(e))+' calm points for this day';save()}
+  else if(t.id==='note'){entry(cur).n=t.value;save()}
+  else if(t.classList.contains('ref')){const c=t.dataset.c,k=st.checks[c]||(st.checks[c]={c:[],r:[]});k.r[+t.dataset.i]=t.value;save()}
+  else if(t.dataset.b!=null){$('#bv'+t.dataset.b).textContent=t.value}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='rfile'&&ev.target.files[0]){ev.target.files[0].text().then(t=>{$('#restore').value=t})}});
+$('#sheet').addEventListener('click',ev=>{if(ev.target.id==='sheet')$('#sheet').classList.remove('open')});
+
+st=load();if(!st){st=makeDemo();demo=true}
+cur=maxDay();render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
